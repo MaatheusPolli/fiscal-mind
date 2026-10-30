@@ -40,3 +40,6 @@ data/sources/*.pdf
 
 # Relatórios de cobertura gerados
 coverage/
+
+# Rascunhos de posts do LinkedIn (não versionar)
+docs/post-linkedin.md
