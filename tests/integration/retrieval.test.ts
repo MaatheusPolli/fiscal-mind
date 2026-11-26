@@ -16,7 +16,7 @@ const TOPICS = [
   'cálculo do ICMS substituição tributária', 'grupo de pagamento', 'informações do transporte', 'QR-Code da NFC-e',
 ];
 
-/** Base sintética com ~200 chunks: 10 seções × prosa + 150 linhas de rejeição. */
+/** Base sintética: 172 chunks (11 títulos, 10 prosas e 151 linhas de rejeição). */
 function syntheticPages(): PdfPage[] {
   const pages: PdfPage[] = [];
   TOPICS.forEach((topic, i) => {
@@ -45,7 +45,7 @@ describe.skipIf(!enabled)('retrieval (Postgres + pgvector)', () => {
     store = PgVectorStore.fromUrl(container.getConnectionUri());
     await store.pool.query(readFileSync('db/schema.sql', 'utf8'));
     const res = await ingestDocument({ id: 'moc', name: 'MOC', version: '7.0', pages: syntheticPages() }, { store, embedder });
-    expect(res.chunks).toBeGreaterThanOrEqual(180);
+    expect(res.chunks).toBe(172);
   }, 120_000);
 
   afterAll(async () => {
