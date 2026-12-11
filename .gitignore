@@ -43,3 +43,6 @@ coverage/
 
 # Rascunhos de posts do LinkedIn (não versionar)
 docs/post-linkedin.md
+
+# Documentação interna: não versionar
+docs/
